@@ -157,6 +157,63 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .empty .big{font-size:44px; display:block; margin-bottom:8px}
 .empty strong{color:var(--text); font-size:17px; display:block; margin-bottom:4px}
 
+/* Gift card */
+.gift-wrap{display:flex; flex-direction:column; gap:10px}
+.gift-wrap.fresh{animation:pop .45s ease both}
+.gift-card{container-type:inline-size; position:relative; overflow:hidden; aspect-ratio:8/5;
+  border-radius:24px; border:1px solid rgba(196,181,253,.45);
+  background:
+    radial-gradient(120% 90% at 88% -10%, rgba(139,92,246,.55), transparent 55%),
+    radial-gradient(90% 80% at -10% 30%, rgba(34,211,238,.28), transparent 55%),
+    radial-gradient(90% 90% at 55% 115%, rgba(249,115,22,.30), transparent 55%),
+    linear-gradient(135deg,#140a33 0%,#070b22 52%,#0d0524 100%);
+  box-shadow:0 20px 46px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22)}
+.gift-card::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.9;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 30% 12%, #dbeafe, transparent 60%),
+    radial-gradient(2.2px 2.2px at 55% 18%, #fff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 72% 34%, #fde68a, transparent 60%),
+    radial-gradient(2px 2px at 88% 14%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 20% 58%, #e0e7ff, transparent 60%),
+    radial-gradient(1.8px 1.8px at 92% 62%, #fff, transparent 60%),
+    radial-gradient(1.4px 1.4px at 44% 44%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 64% 78%, #dbeafe, transparent 60%),
+    radial-gradient(1.4px 1.4px at 8% 86%, #fff, transparent 60%)}
+.gc-inner{position:relative; height:100%; display:flex; flex-direction:column; justify-content:space-between;
+  padding:5.5cqw 6.5cqw}
+.gc-top{display:flex; align-items:center; justify-content:space-between; gap:4cqw}
+.gc-brand{display:flex; align-items:center; gap:3cqw; min-width:0}
+.gc-logo{flex:0 0 auto; width:11.5cqw; height:11.5cqw; border-radius:50%; display:grid; place-items:center;
+  color:#fff; font-size:6.5cqw; line-height:1; text-shadow:0 1px 6px rgba(0,0,0,.45);
+  background:radial-gradient(circle at 32% 28%, #fed7aa 0%, #fb923c 30%, #f472b6 58%, #8b5cf6 100%);
+  box-shadow:0 0 4.5cqw rgba(249,115,22,.55), inset -1.2cqw -1.6cqw 3cqw rgba(76,29,149,.55), inset 1cqw 1.2cqw 2.4cqw rgba(255,255,255,.45)}
+.gc-name{font-size:7cqw; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap}
+.gc-name small{display:block; margin-top:1cqw; font-size:2.9cqw; font-weight:700; letter-spacing:.32em; color:#c4b5fd}
+.gc-gift{flex:0 0 auto; padding:1.8cqw 3.4cqw; border-radius:999px; border:1px solid rgba(251,191,36,.65);
+  background:rgba(251,191,36,.12); color:#fde68a; font-size:3.1cqw; font-weight:900; letter-spacing:.3em; white-space:nowrap}
+.gc-token{display:flex; align-items:baseline; gap:3.5cqw; flex-wrap:wrap}
+.gc-amount{font-size:11.5cqw; font-weight:900; line-height:1; letter-spacing:-.02em;
+  background:linear-gradient(92deg,#fff,#fde68a 70%,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent}
+.gc-token-label{font-size:4.2cqw; font-weight:900; letter-spacing:.38em; color:#e2e8ff}
+.gc-coin{font-size:10.5cqw; line-height:1}
+.gc-code{font-family:"JetBrains Mono",ui-monospace,monospace; font-weight:700; font-size:3.35cqw;
+  letter-spacing:.01em; text-align:center; word-break:break-all; line-height:1.5;
+  background:rgba(2,4,16,.58); border:1px solid rgba(255,255,255,.22); border-radius:3.5cqw; padding:2.6cqw 3.5cqw}
+.gc-bottom{display:flex; align-items:center; justify-content:space-between; gap:4cqw;
+  font-size:3.3cqw; color:#cbd5ff; font-weight:600}
+.gc-bottom b{color:#fff}
+.gc-single{flex:0 0 auto; padding:1.2cqw 2.8cqw; border-radius:999px; color:#a7f3d0; font-weight:800;
+  background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.45); white-space:nowrap}
+.gift-actions{display:flex; flex-wrap:wrap; gap:9px}
+.gift-actions .copy-btn{flex:1 1 120px; min-height:54px}
+.card-btn{flex:1 1 150px; min-height:54px; border-radius:13px; border:1.5px solid var(--line); cursor:pointer;
+  background:rgba(255,255,255,.07); color:var(--text); font-family:inherit; font-size:15.5px; font-weight:900;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px}
+.card-btn:active{transform:scale(.97)}
+.card-btn.download{background:linear-gradient(135deg,rgba(139,92,246,.65),rgba(34,211,238,.45)); border-color:rgba(196,181,253,.75)}
+.card-btn:disabled{opacity:.55; cursor:wait}
+
 /* History */
 .history-list{display:flex; flex-direction:column; gap:8px; max-height:420px; overflow-y:auto; padding-right:2px}
 .hist-row{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:13px;
@@ -199,6 +256,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <span>🪙 Token a scelta</span>
       <span>⏳ Scadenza a scelta</span>
       <span>🔑 Uso singolo</span>
+      <span>🎁 Carta regalo PNG</span>
     </div>
   </header>
 
@@ -306,7 +364,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   <!-- RISULTATI -->
   <section class="panel" id="resultsPanel" aria-labelledby="h-codici">
     <div class="results-head">
-      <h2 id="h-codici">🔑 I tuoi codici</h2>
+      <h2 id="h-codici">🎁 Le tue carte regalo</h2>
       <span class="count-pill" id="batchCount" hidden></span>
     </div>
     <div class="actions">
@@ -315,9 +373,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     </div>
     <div class="code-list" id="codeList">
       <div class="empty">
-        <span class="big" aria-hidden="true">🌌</span>
-        <strong>Nessun codice ancora</strong>
-        Scegli token e scadenza qui sopra, poi tocca «Genera codici».
+        <span class="big" aria-hidden="true">🎁</span>
+        <strong>Nessuna carta ancora</strong>
+        Scegli token e scadenza qui sopra, poi tocca «Genera codici»: ogni codice arriva con la sua carta regalo AI Viva da scaricare.
       </div>
     </div>
   </section>
@@ -594,6 +652,22 @@ function escapeHtml(s){
   });
 }
 
+var canShareFiles = false;
+try{
+  canShareFiles = !!(navigator.share && navigator.canShare &&
+    navigator.canShare({files:[new File(['x'], 'carta.png', {type:'image/png'})]}));
+}catch(e){ canShareFiles = false; }
+
+function cardButtons(item){
+  var attrs = ' data-code="'+escapeHtml(item.code)+'" data-token="'+item.token+'" data-expiry="'+item.expiryUnix+'"';
+  var html = '<button type="button" class="copy-btn" data-copy="'+escapeHtml(item.code)+'">📋 Copia codice</button>'
+    + '<button type="button" class="card-btn download" data-card="download"'+attrs+'>⬇️ Scarica carta PNG</button>';
+  if(canShareFiles){
+    html += '<button type="button" class="card-btn" data-card="share"'+attrs+'>📤 Condividi</button>';
+  }
+  return html;
+}
+
 function renderBatch(){
   var list = $('codeList');
   var has = currentBatch.length > 0;
@@ -601,16 +675,26 @@ function renderBatch(){
   $('downloadBtn').disabled = !has;
   var pill = $('batchCount');
   pill.hidden = !has;
-  if(has) pill.textContent = currentBatch.length + (currentBatch.length===1 ? ' codice' : ' codici');
+  if(has) pill.textContent = currentBatch.length + (currentBatch.length===1 ? ' carta' : ' carte');
   if(!has) return;
   list.innerHTML = currentBatch.map(function(item, i){
-    return '<div class="code-row fresh" style="animation-delay:'+(reduced?0:Math.min(i*50,600))+'ms">'
-      + '<div class="code-main">'
-      +   '<div class="code-text">'+escapeHtml(item.code)+'</div>'
-      +   '<div class="code-meta"><b>🪙 '+fmt.format(item.token)+' token</b> · scade il '+expiryLabel(item.expiryUnix)+' · uso singolo</div>'
+    return '<article class="gift-wrap fresh" style="animation-delay:'+(reduced?0:Math.min(i*60,600))+'ms">'
+      + '<div class="gift-card" role="img" aria-label="Carta regalo AI Viva da '+fmt.format(item.token)+' token, codice '+escapeHtml(item.code)+', scade il '+expiryLabel(item.expiryUnix)+'">'
+      +   '<div class="gc-inner">'
+      +     '<div class="gc-top">'
+      +       '<div class="gc-brand"><div class="gc-logo" aria-hidden="true">✦</div>'
+      +         '<div class="gc-name">AI Viva<small>CODICE TOKEN</small></div></div>'
+      +       '<div class="gc-gift">GIFT CARD</div>'
+      +     '</div>'
+      +     '<div class="gc-token"><span class="gc-coin" aria-hidden="true">🪙</span><span class="gc-amount">'+fmt.format(item.token)+'</span>'
+      +       '<span class="gc-token-label">TOKEN</span></div>'
+      +     '<div class="gc-code">'+escapeHtml(item.code)+'</div>'
+      +     '<div class="gc-bottom"><span>⏳ Scade il <b>'+expiryLabel(item.expiryUnix)+'</b></span>'
+      +       '<span class="gc-single">🔑 Uso singolo</span></div>'
+      +   '</div>'
       + '</div>'
-      + '<button type="button" class="copy-btn" data-copy="'+escapeHtml(item.code)+'">📋 Copia</button>'
-      + '</div>';
+      + '<div class="gift-actions">'+cardButtons(item)+'</div>'
+      + '</article>';
   }).join('');
 }
 
@@ -623,10 +707,243 @@ function renderHistory(){
     return '<div class="hist-row">'
       + '<div class="code-text">'+escapeHtml(item.code)+'</div>'
       + '<div class="hist-meta">🪙 '+fmt.format(item.token)+' token<br>scade '+expiryLabel(item.expiryUnix)+'</div>'
+      + '<button type="button" class="hist-copy" data-card="download" data-code="'+escapeHtml(item.code)+'" data-token="'+item.token+'" data-expiry="'+item.expiryUnix+'" aria-label="Scarica carta PNG" title="Scarica carta PNG">🎁</button>'
       + '<button type="button" class="hist-copy" data-copy="'+escapeHtml(item.code)+'" aria-label="Copia codice">📋</button>'
       + '</div>';
   }).join('');
 }
+
+/* ---------- Carta regalo PNG 1920x1200 (canvas locale) ---------- */
+function seededRandom(seedText){
+  var h = 2166136261;
+  for(var i=0;i<seedText.length;i++){ h ^= seedText.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return function(){
+    h += 0x6D2B79F5;
+    var t = h;
+    t = Math.imul(t ^ (t>>>15), t | 1);
+    t ^= t + Math.imul(t ^ (t>>>7), t | 61);
+    return ((t ^ (t>>>14)) >>> 0) / 4294967296;
+  };
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function drawGiftCard(item){
+  var W = 1920, H = 1200, PAD = 130;
+  var canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  var rand = seededRandom(item.code);
+
+  var fontJobs = [];
+  if(document.fonts && document.fonts.load){
+    fontJobs = [
+      document.fonts.load('900 118px Outfit'),
+      document.fonts.load('800 52px Outfit'),
+      document.fonts.load('700 68px "JetBrains Mono"')
+    ];
+  }
+  return Promise.all(fontJobs).catch(function(){}).then(function(){
+    /* sfondo galassia */
+    roundRectPath(ctx,0,0,W,H,96);
+    ctx.clip();
+    var bg = ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#140a33'); bg.addColorStop(.52,'#070b22'); bg.addColorStop(1,'#0d0524');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+    function glow(x,y,r,color){
+      var g = ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,color); g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(x-r,y-r,r*2,r*2);
+    }
+    glow(W*.92,-H*.08,1050,'rgba(139,92,246,.55)');
+    glow(-W*.05,H*.32,850,'rgba(34,211,238,.26)');
+    glow(W*.55,H*1.12,950,'rgba(249,115,22,.30)');
+    glow(W*.18,H*.95,620,'rgba(244,114,182,.20)');
+
+    /* stelle */
+    for(var i=0;i<300;i++){
+      var sx = rand()*W, sy = rand()*H, sr = .8 + rand()*2.6;
+      ctx.beginPath(); ctx.arc(sx,sy,sr,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,'+(.25+rand()*.75).toFixed(2)+')';
+      ctx.fill();
+    }
+
+    /* bordo */
+    roundRectPath(ctx,4,4,W-8,H-8,92);
+    var border = ctx.createLinearGradient(0,0,W,H);
+    border.addColorStop(0,'rgba(251,146,60,.9)');
+    border.addColorStop(.5,'rgba(196,181,253,.85)');
+    border.addColorStop(1,'rgba(34,211,238,.85)');
+    ctx.strokeStyle = border; ctx.lineWidth = 6; ctx.stroke();
+    roundRectPath(ctx,30,30,W-60,H-60,72);
+    ctx.strokeStyle = 'rgba(255,255,255,.13)'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.textBaseline = 'middle';
+
+    /* logo sfera arancione/viola */
+    var lx = PAD+105, ly = PAD+105;
+    var sphere = ctx.createRadialGradient(lx-42,ly-48,10,lx,ly,118);
+    sphere.addColorStop(0,'#fed7aa'); sphere.addColorStop(.3,'#fb923c');
+    sphere.addColorStop(.58,'#f472b6'); sphere.addColorStop(1,'#8b5cf6');
+    ctx.save();
+    ctx.shadowColor = 'rgba(249,115,22,.65)'; ctx.shadowBlur = 60;
+    ctx.beginPath(); ctx.arc(lx,ly,105,0,Math.PI*2);
+    ctx.fillStyle = sphere; ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 118px Outfit, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('✦', lx, ly+6);
+
+    /* nome */
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 118px Outfit, sans-serif';
+    ctx.fillText('AI Viva', PAD+250, PAD+72);
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = '700 40px Outfit, sans-serif';
+    try{ ctx.letterSpacing = '15px'; }catch(e){}
+    ctx.fillText('CODICE TOKEN', PAD+254, PAD+158);
+    try{ ctx.letterSpacing = '0px'; }catch(e){}
+
+    /* pill GIFT CARD */
+    ctx.font = '900 46px Outfit, sans-serif';
+    try{ ctx.letterSpacing = '16px'; }catch(e){}
+    var giftW = ctx.measureText('GIFT CARD').width + 96;
+    var giftX = W - PAD - giftW, giftY = PAD + 12;
+    roundRectPath(ctx,giftX,giftY,giftW,92,46);
+    ctx.fillStyle = 'rgba(251,191,36,.13)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(251,191,36,.7)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center';
+    ctx.fillText('GIFT CARD', giftX + giftW/2 + 8, giftY + 48);
+    try{ ctx.letterSpacing = '0px'; }catch(e){}
+
+    /* token */
+    var amount = fmt.format(item.token);
+    var amountSize = 205;
+    ctx.textAlign = 'left';
+    ctx.font = '900 '+amountSize+'px Outfit, sans-serif';
+    var coinW = ctx.measureText('🪙 ').width;
+    var labelW = 380;
+    var amountW = ctx.measureText(amount).width;
+    if(coinW + amountW + labelW > W - PAD*2){
+      amountSize = Math.floor(amountSize * (W - PAD*2 - labelW) / (coinW + amountW));
+      ctx.font = '900 '+amountSize+'px Outfit, sans-serif';
+      coinW = ctx.measureText('🪙 ').width;
+      amountW = ctx.measureText(amount).width;
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('🪙', PAD, 545);
+    var amountGrad = ctx.createLinearGradient(PAD+coinW,0,PAD+coinW+amountW,0);
+    amountGrad.addColorStop(0,'#ffffff'); amountGrad.addColorStop(.7,'#fde68a'); amountGrad.addColorStop(1,'#fbbf24');
+    ctx.fillStyle = amountGrad;
+    ctx.fillText(amount, PAD + coinW, 545);
+    ctx.fillStyle = '#e2e8ff';
+    ctx.font = '900 74px Outfit, sans-serif';
+    try{ ctx.letterSpacing = '24px'; }catch(e){}
+    ctx.fillText('TOKEN', PAD + coinW + amountW + 46, 578);
+    try{ ctx.letterSpacing = '0px'; }catch(e){}
+
+    ctx.fillStyle = '#aab3d6';
+    ctx.font = '600 47px Outfit, sans-serif';
+    ctx.fillText('Riscattalo nella sezione 🎁 Riscatta codice di AI Viva', PAD, 678);
+
+    /* codice */
+    roundRectPath(ctx,PAD,735,W-PAD*2,172,44);
+    ctx.fillStyle = 'rgba(2,4,16,.58)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.26)'; ctx.lineWidth = 3; ctx.stroke();
+    var codeSize = 68;
+    ctx.font = '700 '+codeSize+'px "JetBrains Mono", monospace';
+    var codeW = ctx.measureText(item.code).width;
+    if(codeW > W - PAD*2 - 110){
+      codeSize = Math.floor(codeSize * (W - PAD*2 - 110) / codeW);
+      ctx.font = '700 '+codeSize+'px "JetBrains Mono", monospace';
+    }
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+    ctx.fillText(item.code, W/2, 824);
+
+    /* scadenza + uso singolo */
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#cbd5ff';
+    ctx.font = '600 52px Outfit, sans-serif';
+    ctx.fillText('⏳ Scade il ' + expiryLabel(item.expiryUnix), PAD, 1028);
+    ctx.font = '800 48px Outfit, sans-serif';
+    var singleText = '🔑 Uso singolo';
+    var singleW = ctx.measureText(singleText).width + 84;
+    var singleX = W - PAD - singleW;
+    roundRectPath(ctx,singleX,982,singleW,92,46);
+    ctx.fillStyle = 'rgba(52,211,153,.15)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(52,211,153,.55)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#a7f3d0'; ctx.textAlign = 'center';
+    ctx.fillText(singleText, singleX + singleW/2, 1030);
+
+    return canvas;
+  });
+}
+
+function cardFileName(item){
+  var parts = item.code.split('-');
+  return 'ai-viva-carta-' + item.token + '-token-' + parts[parts.length-1] + '.png';
+}
+function cardBlob(item){
+  return drawGiftCard(item).then(function(canvas){
+    return new Promise(function(resolve, reject){
+      canvas.toBlob(function(blob){
+        if(blob) resolve(blob); else reject(new Error('PNG non creato'));
+      }, 'image/png');
+    });
+  });
+}
+
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-card]');
+  if(!btn || btn.disabled) return;
+  var item = {
+    code: btn.dataset.code,
+    token: Number(btn.dataset.token),
+    expiryUnix: Number(btn.dataset.expiry)
+  };
+  var oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Creo la carta…';
+  function restore(){ btn.disabled = false; btn.textContent = oldText; }
+
+  cardBlob(item).then(function(blob){
+    if(btn.dataset.card === 'share'){
+      var file = new File([blob], cardFileName(item), {type:'image/png'});
+      var shareData = {
+        files:[file],
+        title:'Carta regalo AI Viva',
+        text:'🎁 Carta regalo AI Viva da ' + fmt.format(item.token) + ' token\nCodice: ' + item.code +
+             '\nScade il ' + expiryLabel(item.expiryUnix) + ' · uso singolo'
+      };
+      if(navigator.canShare && !navigator.canShare(shareData)) throw new Error('share non supportata');
+      return navigator.share(shareData).then(function(){ toast('📤 Carta condivisa'); });
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = cardFileName(item);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast('🎁 Carta PNG scaricata');
+  }).then(restore).catch(function(err){
+    restore();
+    if(err && err.name === 'AbortError') return;
+    toast(btn.dataset.card === 'share'
+      ? '⚠️ Condivisione non riuscita: scarica la carta PNG'
+      : '⚠️ Carta non creata, riprova');
+  });
+});
 
 document.addEventListener('click', function(e){
   var btn = e.target.closest('[data-copy]');
@@ -692,7 +1009,7 @@ $('generateBtn').addEventListener('click', function(){
     renderHistory();
     btn.disabled = false;
     btn.textContent = '✨ Genera codici';
-    toast('🎉 Creati ' + unique.length + ' codici da ' + fmt.format(token) + ' token');
+    toast('🎁 Create ' + unique.length + ' carte da ' + fmt.format(token) + ' token');
     $('resultsPanel').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
   }).catch(function(){
     btn.disabled = false;
