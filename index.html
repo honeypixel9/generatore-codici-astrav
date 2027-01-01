@@ -160,51 +160,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 /* Gift card */
 .gift-wrap{display:flex; flex-direction:column; gap:10px}
 .gift-wrap.fresh{animation:pop .45s ease both}
-.gift-card{container-type:inline-size; position:relative; overflow:hidden; aspect-ratio:8/5;
-  border-radius:24px; border:1px solid rgba(196,181,253,.45);
-  background:
-    radial-gradient(120% 90% at 88% -10%, rgba(139,92,246,.55), transparent 55%),
-    radial-gradient(90% 80% at -10% 30%, rgba(34,211,238,.28), transparent 55%),
-    radial-gradient(90% 90% at 55% 115%, rgba(249,115,22,.30), transparent 55%),
-    linear-gradient(135deg,#140a33 0%,#070b22 52%,#0d0524 100%);
-  box-shadow:0 20px 46px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22)}
-.gift-card::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.9;
-  background-image:
-    radial-gradient(2px 2px at 12% 22%, #fff, transparent 60%),
-    radial-gradient(1.6px 1.6px at 30% 12%, #dbeafe, transparent 60%),
-    radial-gradient(2.2px 2.2px at 55% 18%, #fff, transparent 60%),
-    radial-gradient(1.5px 1.5px at 72% 34%, #fde68a, transparent 60%),
-    radial-gradient(2px 2px at 88% 14%, #fff, transparent 60%),
-    radial-gradient(1.6px 1.6px at 20% 58%, #e0e7ff, transparent 60%),
-    radial-gradient(1.8px 1.8px at 92% 62%, #fff, transparent 60%),
-    radial-gradient(1.4px 1.4px at 44% 44%, #fff, transparent 60%),
-    radial-gradient(1.6px 1.6px at 64% 78%, #dbeafe, transparent 60%),
-    radial-gradient(1.4px 1.4px at 8% 86%, #fff, transparent 60%)}
-.gc-inner{position:relative; height:100%; display:flex; flex-direction:column; justify-content:space-between;
-  padding:5.5cqw 6.5cqw}
-.gc-top{display:flex; align-items:center; justify-content:space-between; gap:4cqw}
-.gc-brand{display:flex; align-items:center; gap:3cqw; min-width:0}
-.gc-logo{flex:0 0 auto; width:11.5cqw; height:11.5cqw; border-radius:50%; display:grid; place-items:center;
-  color:#fff; font-size:6.5cqw; line-height:1; text-shadow:0 1px 6px rgba(0,0,0,.45);
-  background:radial-gradient(circle at 32% 28%, #fed7aa 0%, #fb923c 30%, #f472b6 58%, #8b5cf6 100%);
-  box-shadow:0 0 4.5cqw rgba(249,115,22,.55), inset -1.2cqw -1.6cqw 3cqw rgba(76,29,149,.55), inset 1cqw 1.2cqw 2.4cqw rgba(255,255,255,.45)}
-.gc-name{font-size:7cqw; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap}
-.gc-name small{display:block; margin-top:1cqw; font-size:2.9cqw; font-weight:700; letter-spacing:.32em; color:#c4b5fd}
-.gc-gift{flex:0 0 auto; padding:1.8cqw 3.4cqw; border-radius:999px; border:1px solid rgba(251,191,36,.65);
-  background:rgba(251,191,36,.12); color:#fde68a; font-size:3.1cqw; font-weight:900; letter-spacing:.3em; white-space:nowrap}
-.gc-token{display:flex; align-items:baseline; gap:3.5cqw; flex-wrap:wrap}
-.gc-amount{font-size:11.5cqw; font-weight:900; line-height:1; letter-spacing:-.02em;
-  background:linear-gradient(92deg,#fff,#fde68a 70%,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent}
-.gc-token-label{font-size:4.2cqw; font-weight:900; letter-spacing:.38em; color:#e2e8ff}
-.gc-coin{font-size:10.5cqw; line-height:1}
-.gc-code{font-family:"JetBrains Mono",ui-monospace,monospace; font-weight:700; font-size:3.35cqw;
-  letter-spacing:.01em; text-align:center; word-break:break-all; line-height:1.5;
-  background:rgba(2,4,16,.58); border:1px solid rgba(255,255,255,.22); border-radius:3.5cqw; padding:2.6cqw 3.5cqw}
-.gc-bottom{display:flex; align-items:center; justify-content:space-between; gap:4cqw;
-  font-size:3.3cqw; color:#cbd5ff; font-weight:600}
-.gc-bottom b{color:#fff}
-.gc-single{flex:0 0 auto; padding:1.2cqw 2.8cqw; border-radius:999px; color:#a7f3d0; font-weight:800;
-  background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.45); white-space:nowrap}
+.gift-canvas{display:block; width:100%; height:auto; aspect-ratio:8/5; border-radius:22px;
+  background:#07031c;
+  box-shadow:0 26px 56px rgba(0,0,0,.55), 0 12px 38px rgba(139,92,246,.30)}
+@media(max-width:520px){.gift-canvas{border-radius:17px}}
 .gift-actions{display:flex; flex-wrap:wrap; gap:9px}
 .gift-actions .copy-btn{flex:1 1 120px; min-height:54px}
 .card-btn{flex:1 1 150px; min-height:54px; border-radius:13px; border:1.5px solid var(--line); cursor:pointer;
@@ -677,25 +636,28 @@ function renderBatch(){
   pill.hidden = !has;
   if(has) pill.textContent = currentBatch.length + (currentBatch.length===1 ? ' carta' : ' carte');
   if(!has) return;
+  var pw = currentBatch.length > 12 ? 960 : 1280;
+  var ph = pw * 5 / 8;
   list.innerHTML = currentBatch.map(function(item, i){
     return '<article class="gift-wrap fresh" style="animation-delay:'+(reduced?0:Math.min(i*60,600))+'ms">'
-      + '<div class="gift-card" role="img" aria-label="Carta regalo AI Viva da '+fmt.format(item.token)+' token, codice '+escapeHtml(item.code)+', scade il '+expiryLabel(item.expiryUnix)+'">'
-      +   '<div class="gc-inner">'
-      +     '<div class="gc-top">'
-      +       '<div class="gc-brand"><div class="gc-logo" aria-hidden="true">✦</div>'
-      +         '<div class="gc-name">AI Viva<small>CODICE TOKEN</small></div></div>'
-      +       '<div class="gc-gift">GIFT CARD</div>'
-      +     '</div>'
-      +     '<div class="gc-token"><span class="gc-coin" aria-hidden="true">🪙</span><span class="gc-amount">'+fmt.format(item.token)+'</span>'
-      +       '<span class="gc-token-label">TOKEN</span></div>'
-      +     '<div class="gc-code">'+escapeHtml(item.code)+'</div>'
-      +     '<div class="gc-bottom"><span>⏳ Scade il <b>'+expiryLabel(item.expiryUnix)+'</b></span>'
-      +       '<span class="gc-single">🔑 Uso singolo</span></div>'
-      +   '</div>'
-      + '</div>'
+      + '<canvas class="gift-canvas" width="'+pw+'" height="'+ph+'" data-preview="'+i+'" role="img" '
+      +   'aria-label="Carta regalo AI Viva da '+fmt.format(item.token)+' token, codice '+escapeHtml(item.code)+', scade il '+expiryLabel(item.expiryUnix)+', uso singolo"></canvas>'
       + '<div class="gift-actions">'+cardButtons(item)+'</div>'
       + '</article>';
   }).join('');
+  /* Anteprima disegnata con lo stesso codice del PNG 1920x1200: identica, solo in scala. */
+  ensureCardFonts().then(function(){
+    list.querySelectorAll('canvas[data-preview]').forEach(function(cv){
+      var item = currentBatch[Number(cv.dataset.preview)];
+      if(!item) return;
+      var ctx = cv.getContext('2d');
+      var scale = cv.width / 1920;
+      cardScale = scale;
+      ctx.setTransform(scale,0,0,scale,0,0);
+      paintGiftCard(ctx, item);
+      ctx.setTransform(1,0,0,1,0,0);
+    });
+  });
 }
 
 function renderHistory(){
@@ -713,7 +675,7 @@ function renderHistory(){
   }).join('');
 }
 
-/* ---------- Carta regalo PNG 1920x1200 (canvas locale) ---------- */
+/* ---------- Carta regalo premium: anteprima = PNG 1920x1200 ---------- */
 function seededRandom(seedText){
   var h = 2166136261;
   for(var i=0;i<seedText.length;i++){ h ^= seedText.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -734,156 +696,486 @@ function roundRectPath(ctx,x,y,w,h,r){
   ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
-function drawGiftCard(item){
-  var W = 1920, H = 1200, PAD = 130;
-  var canvas = document.createElement('canvas');
-  canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext('2d');
+/* Anteprima e PNG usano lo stesso disegno (spazio 1920x1200, scalato):
+   la carta che vedi è esattamente quella che scarichi. */
+var cardScale = 1;
+function ensureCardFonts(){
+  if(!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all([
+    document.fonts.load('900 120px Outfit'),
+    document.fonts.load('800 60px Outfit'),
+    document.fonts.load('700 60px Outfit'),
+    document.fonts.load('600 50px Outfit'),
+    document.fonts.load('700 72px "JetBrains Mono"')
+  ]).catch(function(){});
+}
+function setLS(ctx, px){ try{ ctx.letterSpacing = px + 'px'; }catch(e){} }
+function sparkle(ctx, x, y, r, color, alpha){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = r * 1.5 * cardScale;
+  ctx.beginPath();
+  ctx.moveTo(x, y - r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.quadraticCurveTo(x, y, x, y + r);
+  ctx.quadraticCurveTo(x, y, x - r, y);
+  ctx.quadraticCurveTo(x, y, x, y - r);
+  ctx.fill();
+  ctx.restore();
+}
+function paintGiftCard(ctx, item){
+  var W = 1920, H = 1200, PAD = 118, S = cardScale;
   var rand = seededRandom(item.code);
+  ctx.clearRect(0, 0, W, H);
+  ctx.textBaseline = 'middle';
 
-  var fontJobs = [];
-  if(document.fonts && document.fonts.load){
-    fontJobs = [
-      document.fonts.load('900 118px Outfit'),
-      document.fonts.load('800 52px Outfit'),
-      document.fonts.load('700 68px "JetBrains Mono"')
-    ];
+  /* ---- sfondo: galassia profonda ---- */
+  ctx.save();
+  roundRectPath(ctx, 2, 2, W - 4, H - 4, 92);
+  ctx.clip();
+  var bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0d0630');
+  bg.addColorStop(.45, '#050214');
+  bg.addColorStop(1, '#180741');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  /* nebulosa morbida */
+  ctx.globalCompositeOperation = 'lighter';
+  function glow(x, y, r, color){
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  return Promise.all(fontJobs).catch(function(){}).then(function(){
-    /* sfondo galassia */
-    roundRectPath(ctx,0,0,W,H,96);
-    ctx.clip();
-    var bg = ctx.createLinearGradient(0,0,W,H);
-    bg.addColorStop(0,'#140a33'); bg.addColorStop(.52,'#070b22'); bg.addColorStop(1,'#0d0524');
-    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+  glow(W * .88, -H * .05, 1080, 'rgba(139,92,246,.50)');
+  glow(W * .98, H * .55, 820, 'rgba(236,72,153,.30)');
+  glow(W * .06, H * 1.05, 920, 'rgba(249,115,22,.34)');
+  glow(W * .42, H * .30, 760, 'rgba(124,58,237,.26)');
+  glow(-W * .04, H * .18, 640, 'rgba(34,211,238,.16)');
 
-    function glow(x,y,r,color){
-      var g = ctx.createRadialGradient(x,y,0,x,y,r);
-      g.addColorStop(0,color); g.addColorStop(1,'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.fillRect(x-r,y-r,r*2,r*2);
-    }
-    glow(W*.92,-H*.08,1050,'rgba(139,92,246,.55)');
-    glow(-W*.05,H*.32,850,'rgba(34,211,238,.26)');
-    glow(W*.55,H*1.12,950,'rgba(249,115,22,.30)');
-    glow(W*.18,H*.95,620,'rgba(244,114,182,.20)');
+  /* aurora arancione / rosa / viola */
+  function aurora(y0, c1x, c1y, c2x, c2y, y1, colors, width, alpha, shadow){
+    var grad = ctx.createLinearGradient(0, 0, W, 0);
+    colors.forEach(function(c, i){ grad.addColorStop(i / (colors.length - 1), c); });
+    [[width, alpha], [width * .48, alpha * .9], [width * .18, alpha * .8]].forEach(function(layer){
+      ctx.save();
+      ctx.globalAlpha = layer[1];
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = layer[0];
+      ctx.lineCap = 'round';
+      ctx.shadowColor = shadow;
+      ctx.shadowBlur = 140 * S;
+      ctx.beginPath();
+      ctx.moveTo(-140, y0);
+      ctx.bezierCurveTo(c1x, c1y, c2x, c2y, W + 140, y1);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  aurora(330, 520, 60, 1180, 460, 120,
+    ['rgba(249,115,22,.85)', 'rgba(244,114,182,.85)', 'rgba(139,92,246,.85)'], 230, .125, 'rgba(236,72,153,.8)');
+  aurora(1020, 620, 760, 1320, 1140, 850,
+    ['rgba(139,92,246,.8)', 'rgba(236,72,153,.8)', 'rgba(249,115,22,.8)'], 210, .095, 'rgba(139,92,246,.8)');
+  aurora(150, 700, -60, 1400, 240, 40,
+    ['rgba(244,114,182,.7)', 'rgba(167,139,250,.7)'], 120, .085, 'rgba(167,139,250,.8)');
+  ctx.globalCompositeOperation = 'source-over';
 
-    /* stelle */
-    for(var i=0;i<300;i++){
-      var sx = rand()*W, sy = rand()*H, sr = .8 + rand()*2.6;
-      ctx.beginPath(); ctx.arc(sx,sy,sr,0,Math.PI*2);
-      ctx.fillStyle = 'rgba(255,255,255,'+(.25+rand()*.75).toFixed(2)+')';
-      ctx.fill();
-    }
-
-    /* bordo */
-    roundRectPath(ctx,4,4,W-8,H-8,92);
-    var border = ctx.createLinearGradient(0,0,W,H);
-    border.addColorStop(0,'rgba(251,146,60,.9)');
-    border.addColorStop(.5,'rgba(196,181,253,.85)');
-    border.addColorStop(1,'rgba(34,211,238,.85)');
-    ctx.strokeStyle = border; ctx.lineWidth = 6; ctx.stroke();
-    roundRectPath(ctx,30,30,W-60,H-60,72);
-    ctx.strokeStyle = 'rgba(255,255,255,.13)'; ctx.lineWidth = 2; ctx.stroke();
-
-    ctx.textBaseline = 'middle';
-
-    /* logo sfera arancione/viola */
-    var lx = PAD+105, ly = PAD+105;
-    var sphere = ctx.createRadialGradient(lx-42,ly-48,10,lx,ly,118);
-    sphere.addColorStop(0,'#fed7aa'); sphere.addColorStop(.3,'#fb923c');
-    sphere.addColorStop(.58,'#f472b6'); sphere.addColorStop(1,'#8b5cf6');
+  /* orbite decorative a destra */
+  [190, 275, 365].forEach(function(r, i){
     ctx.save();
-    ctx.shadowColor = 'rgba(249,115,22,.65)'; ctx.shadowBlur = 60;
-    ctx.beginPath(); ctx.arc(lx,ly,105,0,Math.PI*2);
-    ctx.fillStyle = sphere; ctx.fill();
+    ctx.strokeStyle = 'rgba(196,181,253,' + (.13 - i * .03) + ')';
+    ctx.lineWidth = 2.5;
+    if(i === 1) ctx.setLineDash([4, 16]);
+    ctx.beginPath();
+    ctx.arc(1740, 600, r, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 118px Outfit, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('✦', lx, ly+6);
+  });
 
-    /* nome */
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 118px Outfit, sans-serif';
-    ctx.fillText('AI Viva', PAD+250, PAD+72);
-    ctx.fillStyle = '#c4b5fd';
-    ctx.font = '700 40px Outfit, sans-serif';
-    try{ ctx.letterSpacing = '15px'; }catch(e){}
-    ctx.fillText('CODICE TOKEN', PAD+254, PAD+158);
-    try{ ctx.letterSpacing = '0px'; }catch(e){}
+  /* stelle scintillanti (deterministiche dal codice) */
+  var starColors = ['#ffffff', '#ffffff', '#dbeafe', '#fde68a', '#fbcfe8'];
+  for(var i = 0; i < 340; i++){
+    var sx = rand() * W, sy = rand() * H, sr = .7 + rand() * 2.4;
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fillStyle = starColors[Math.floor(rand() * starColors.length)];
+    ctx.globalAlpha = .25 + rand() * .75;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  for(i = 0; i < 26; i++){
+    sparkle(ctx, rand() * W, rand() * H, 7 + rand() * 15,
+      starColors[Math.floor(rand() * starColors.length)], .35 + rand() * .6);
+  }
 
-    /* pill GIFT CARD */
-    ctx.font = '900 46px Outfit, sans-serif';
-    try{ ctx.letterSpacing = '16px'; }catch(e){}
-    var giftW = ctx.measureText('GIFT CARD').width + 96;
-    var giftX = W - PAD - giftW, giftY = PAD + 12;
-    roundRectPath(ctx,giftX,giftY,giftW,92,46);
-    ctx.fillStyle = 'rgba(251,191,36,.13)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(251,191,36,.7)'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center';
-    ctx.fillText('GIFT CARD', giftX + giftW/2 + 8, giftY + 48);
-    try{ ctx.letterSpacing = '0px'; }catch(e){}
+  /* vignetta */
+  var vig = ctx.createRadialGradient(W/2, H/2, H * .42, W/2, H/2, W * .72);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(0,0,0,.45)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
 
-    /* token */
-    var amount = fmt.format(item.token);
-    var amountSize = 205;
-    ctx.textAlign = 'left';
-    ctx.font = '900 '+amountSize+'px Outfit, sans-serif';
-    var coinW = ctx.measureText('🪙 ').width;
-    var labelW = 380;
-    var amountW = ctx.measureText(amount).width;
-    if(coinW + amountW + labelW > W - PAD*2){
-      amountSize = Math.floor(amountSize * (W - PAD*2 - labelW) / (coinW + amountW));
-      ctx.font = '900 '+amountSize+'px Outfit, sans-serif';
-      coinW = ctx.measureText('🪙 ').width;
-      amountW = ctx.measureText(amount).width;
-    }
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText('🪙', PAD, 545);
-    var amountGrad = ctx.createLinearGradient(PAD+coinW,0,PAD+coinW+amountW,0);
-    amountGrad.addColorStop(0,'#ffffff'); amountGrad.addColorStop(.7,'#fde68a'); amountGrad.addColorStop(1,'#fbbf24');
-    ctx.fillStyle = amountGrad;
-    ctx.fillText(amount, PAD + coinW, 545);
-    ctx.fillStyle = '#e2e8ff';
-    ctx.font = '900 74px Outfit, sans-serif';
-    try{ ctx.letterSpacing = '24px'; }catch(e){}
-    ctx.fillText('TOKEN', PAD + coinW + amountW + 46, 578);
-    try{ ctx.letterSpacing = '0px'; }catch(e){}
+  /* riflesso diagonale vetro */
+  function sheen(cx, w, alpha){
+    ctx.save();
+    ctx.translate(cx, H / 2);
+    ctx.rotate(.42);
+    var g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(.5, 'rgba(255,255,255,' + alpha + ')');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(-w / 2, -H, w, H * 2);
+    ctx.restore();
+  }
+  sheen(760, 560, .09);
+  sheen(1420, 220, .05);
 
-    ctx.fillStyle = '#aab3d6';
-    ctx.font = '600 47px Outfit, sans-serif';
-    ctx.fillText('Riscattalo nella sezione 🎁 Riscatta codice di AI Viva', PAD, 678);
+  /* filo interno */
+  roundRectPath(ctx, 34, 34, W - 68, H - 68, 68);
+  ctx.strokeStyle = 'rgba(255,255,255,.11)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
 
-    /* codice */
-    roundRectPath(ctx,PAD,735,W-PAD*2,172,44);
-    ctx.fillStyle = 'rgba(2,4,16,.58)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.26)'; ctx.lineWidth = 3; ctx.stroke();
-    var codeSize = 68;
-    ctx.font = '700 '+codeSize+'px "JetBrains Mono", monospace';
-    var codeW = ctx.measureText(item.code).width;
-    if(codeW > W - PAD*2 - 110){
-      codeSize = Math.floor(codeSize * (W - PAD*2 - 110) / codeW);
-      ctx.font = '700 '+codeSize+'px "JetBrains Mono", monospace';
-    }
-    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-    ctx.fillText(item.code, W/2, 824);
+  /* bordo luminoso gradiente */
+  ctx.save();
+  var border = ctx.createLinearGradient(0, 0, W, H);
+  border.addColorStop(0, '#fb923c');
+  border.addColorStop(.38, '#f472b6');
+  border.addColorStop(.72, '#8b5cf6');
+  border.addColorStop(1, '#22d3ee');
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 6;
+  ctx.shadowColor = 'rgba(167,139,250,.85)';
+  ctx.shadowBlur = 36 * S;
+  roundRectPath(ctx, 6, 6, W - 12, H - 12, 90);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = .55;
+  ctx.lineWidth = 2;
+  roundRectPath(ctx, 13, 13, W - 26, H - 26, 84);
+  ctx.stroke();
+  ctx.restore();
 
-    /* scadenza + uso singolo */
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#cbd5ff';
-    ctx.font = '600 52px Outfit, sans-serif';
-    ctx.fillText('⏳ Scade il ' + expiryLabel(item.expiryUnix), PAD, 1028);
-    ctx.font = '800 48px Outfit, sans-serif';
-    var singleText = '🔑 Uso singolo';
-    var singleW = ctx.measureText(singleText).width + 84;
-    var singleX = W - PAD - singleW;
-    roundRectPath(ctx,singleX,982,singleW,92,46);
-    ctx.fillStyle = 'rgba(52,211,153,.15)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(52,211,153,.55)'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = '#a7f3d0'; ctx.textAlign = 'center';
-    ctx.fillText(singleText, singleX + singleW/2, 1030);
+  /* ---- logo: sfera 3D con anello ---- */
+  var lx = PAD + 98, ly = 224, lr = 92;
+  function ringHalf(front){
+    ctx.save();
+    ctx.translate(lx, ly);
+    ctx.rotate(-.30);
+    var rg = ctx.createLinearGradient(-160, 0, 160, 0);
+    rg.addColorStop(0, '#fbbf24');
+    rg.addColorStop(.5, '#f472b6');
+    rg.addColorStop(1, '#a78bfa');
+    ctx.strokeStyle = rg;
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(244,114,182,.75)';
+    ctx.shadowBlur = 22 * S;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 146, 44, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ringHalf(false);
+  var sphere = ctx.createRadialGradient(lx - 38, ly - 44, 8, lx, ly, lr + 14);
+  sphere.addColorStop(0, '#fff7ed');
+  sphere.addColorStop(.22, '#fdba74');
+  sphere.addColorStop(.48, '#fb923c');
+  sphere.addColorStop(.74, '#ec4899');
+  sphere.addColorStop(1, '#7c3aed');
+  ctx.save();
+  ctx.shadowColor = 'rgba(249,115,22,.65)';
+  ctx.shadowBlur = 55 * S;
+  ctx.beginPath();
+  ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+  ctx.fillStyle = sphere;
+  ctx.fill();
+  ctx.restore();
+  /* luce sul bordo basso della sfera */
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(lx, ly, lr - 3, Math.PI * .15, Math.PI * .85);
+  ctx.strokeStyle = 'rgba(251,207,232,.75)';
+  ctx.lineWidth = 5;
+  ctx.shadowColor = 'rgba(244,114,182,.9)';
+  ctx.shadowBlur = 16 * S;
+  ctx.stroke();
+  ctx.restore();
+  /* riflesso lucido */
+  ctx.save();
+  ctx.translate(lx - 34, ly - 48);
+  ctx.rotate(-.55);
+  var hl = ctx.createRadialGradient(0, 0, 0, 0, 0, 44);
+  hl.addColorStop(0, 'rgba(255,255,255,.85)');
+  hl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = hl;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 42, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 104px Outfit, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(255,255,255,.9)';
+  ctx.shadowBlur = 26 * S;
+  ctx.fillText('✦', lx, ly + 6);
+  ctx.restore();
+  ringHalf(true);
+  sparkle(ctx, lx + 138, ly - 96, 17, '#fde68a', .95);
+  sparkle(ctx, lx - 128, ly + 88, 12, '#fbcfe8', .8);
 
+  /* ---- nome ---- */
+  ctx.textAlign = 'left';
+  setLS(ctx, 1);
+  ctx.font = '900 116px Outfit, sans-serif';
+  var nameGrad = ctx.createLinearGradient(PAD + 238, 0, PAD + 238 + ctx.measureText('AI Viva').width, 0);
+  nameGrad.addColorStop(0, '#ffffff');
+  nameGrad.addColorStop(1, '#e9d5ff');
+  ctx.save();
+  ctx.fillStyle = nameGrad;
+  ctx.shadowColor = 'rgba(0,0,0,.5)';
+  ctx.shadowBlur = 18 * S;
+  ctx.shadowOffsetY = 4 * S;
+  ctx.fillText('AI Viva', PAD + 264, 190);
+  ctx.restore();
+  setLS(ctx, 16);
+  ctx.font = '700 39px Outfit, sans-serif';
+  ctx.fillStyle = '#c4b5fd';
+  ctx.fillText('CODICE TOKEN', PAD + 268, 280);
+  setLS(ctx, 0);
+
+  /* ---- pill GIFT CARD dorata ---- */
+  setLS(ctx, 14);
+  ctx.font = '900 44px Outfit, sans-serif';
+  var giftTextW = ctx.measureText('GIFT CARD').width;
+  var giftW = giftTextW + 104, giftH = 88;
+  var giftX = W - PAD - giftW, giftY = 116;
+  ctx.save();
+  ctx.shadowColor = 'rgba(251,191,36,.45)';
+  ctx.shadowBlur = 30 * S;
+  roundRectPath(ctx, giftX, giftY, giftW, giftH, giftH / 2);
+  var giftFill = ctx.createLinearGradient(giftX, giftY, giftX, giftY + giftH);
+  giftFill.addColorStop(0, 'rgba(251,191,36,.30)');
+  giftFill.addColorStop(1, 'rgba(180,83,9,.20)');
+  ctx.fillStyle = giftFill;
+  ctx.fill();
+  var giftStroke = ctx.createLinearGradient(giftX, 0, giftX + giftW, 0);
+  giftStroke.addColorStop(0, '#fde68a');
+  giftStroke.addColorStop(.55, '#f59e0b');
+  giftStroke.addColorStop(1, '#fbbf24');
+  ctx.strokeStyle = giftStroke;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+  var giftText = ctx.createLinearGradient(giftX, 0, giftX + giftW, 0);
+  giftText.addColorStop(0, '#fff7d6');
+  giftText.addColorStop(.6, '#fcd34d');
+  giftText.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = giftText;
+  ctx.textAlign = 'center';
+  ctx.fillText('GIFT CARD', giftX + giftW / 2 + 7, giftY + giftH / 2 + 2);
+  setLS(ctx, 0);
+
+  /* divisore luminoso */
+  var div = ctx.createLinearGradient(PAD, 0, W - PAD, 0);
+  div.addColorStop(0, 'rgba(251,146,60,0)');
+  div.addColorStop(.25, 'rgba(251,146,60,.55)');
+  div.addColorStop(.6, 'rgba(244,114,182,.55)');
+  div.addColorStop(1, 'rgba(139,92,246,0)');
+  ctx.fillStyle = div;
+  ctx.fillRect(PAD, 394, W - PAD * 2, 2.5);
+
+  /* ---- token enorme ---- */
+  var amountX = PAD + 198;
+  setLS(ctx, 24);
+  ctx.textAlign = 'left';
+  ctx.font = '900 42px Outfit, sans-serif';
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillText('TOKEN', amountX + 4, 470);
+  setLS(ctx, 0);
+
+  /* moneta dorata */
+  var coinX = PAD + 84, coinY = 602, coinR = 80;
+  var coin = ctx.createRadialGradient(coinX - 28, coinY - 32, 6, coinX, coinY, coinR + 10);
+  coin.addColorStop(0, '#fffbeb');
+  coin.addColorStop(.35, '#fde68a');
+  coin.addColorStop(.75, '#f59e0b');
+  coin.addColorStop(1, '#b45309');
+  ctx.save();
+  ctx.shadowColor = 'rgba(245,158,11,.6)';
+  ctx.shadowBlur = 44 * S;
+  ctx.beginPath();
+  ctx.arc(coinX, coinY, coinR, 0, Math.PI * 2);
+  ctx.fillStyle = coin;
+  ctx.fill();
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(coinX, coinY, coinR - 13, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(146,64,14,.55)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.save();
+  ctx.fillStyle = 'rgba(124,45,18,.9)';
+  ctx.font = '900 82px Outfit, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✦', coinX, coinY + 5);
+  ctx.restore();
+
+  var amount = fmt.format(item.token);
+  var amountSize = 232;
+  ctx.textAlign = 'left';
+  ctx.font = '900 ' + amountSize + 'px Outfit, sans-serif';
+  var amountMaxW = W - PAD - amountX;
+  var amountW = ctx.measureText(amount).width;
+  if(amountW > amountMaxW){
+    amountSize = Math.floor(amountSize * amountMaxW / amountW);
+    ctx.font = '900 ' + amountSize + 'px Outfit, sans-serif';
+    amountW = ctx.measureText(amount).width;
+  }
+  var amountGrad = ctx.createLinearGradient(amountX, 0, amountX + amountW, 0);
+  amountGrad.addColorStop(0, '#ffffff');
+  amountGrad.addColorStop(.62, '#fde68a');
+  amountGrad.addColorStop(1, '#f59e0b');
+  ctx.save();
+  ctx.fillStyle = amountGrad;
+  ctx.shadowColor = 'rgba(245,158,11,.45)';
+  ctx.shadowBlur = 34 * S;
+  ctx.shadowOffsetY = 6 * S;
+  ctx.fillText(amount, amountX, 606);
+  ctx.restore();
+
+  ctx.font = '600 45px Outfit, sans-serif';
+  ctx.fillStyle = '#b8c0e8';
+  ctx.fillText('Riscattalo in AI Viva, sezione Riscatta codice', amountX + 4, 744);
+
+  /* ---- codice in pillola di vetro ---- */
+  var pillX = PAD, pillY = 800, pillW = W - PAD * 2, pillH = 168;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.55)';
+  ctx.shadowBlur = 36 * S;
+  ctx.shadowOffsetY = 12 * S;
+  roundRectPath(ctx, pillX, pillY, pillW, pillH, 44);
+  var glass = ctx.createLinearGradient(pillX, pillY, pillX, pillY + pillH);
+  glass.addColorStop(0, 'rgba(255,255,255,.16)');
+  glass.addColorStop(.5, 'rgba(255,255,255,.07)');
+  glass.addColorStop(1, 'rgba(139,92,246,.12)');
+  ctx.fillStyle = glass;
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  roundRectPath(ctx, pillX, pillY, pillW, pillH, 44);
+  var pillStroke = ctx.createLinearGradient(pillX, 0, pillX + pillW, 0);
+  pillStroke.addColorStop(0, 'rgba(251,146,60,.75)');
+  pillStroke.addColorStop(.5, 'rgba(196,181,253,.8)');
+  pillStroke.addColorStop(1, 'rgba(34,211,238,.75)');
+  ctx.strokeStyle = pillStroke;
+  ctx.lineWidth = 3;
+  ctx.shadowColor = 'rgba(167,139,250,.5)';
+  ctx.shadowBlur = 20 * S;
+  ctx.stroke();
+  ctx.restore();
+  /* filo di luce superiore del vetro */
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,.4)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(pillX + 52, pillY + 3);
+  ctx.lineTo(pillX + pillW - 52, pillY + 3);
+  ctx.stroke();
+  ctx.restore();
+
+  setLS(ctx, 3);
+  var codeSize = 72;
+  ctx.font = '700 ' + codeSize + 'px "JetBrains Mono", monospace';
+  var codeW = ctx.measureText(item.code).width;
+  if(codeW > pillW - 120){
+    codeSize = Math.floor(codeSize * (pillW - 120) / codeW);
+    ctx.font = '700 ' + codeSize + 'px "JetBrains Mono", monospace';
+  }
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,.6)';
+  ctx.shadowBlur = 14 * S;
+  ctx.fillText(item.code, W / 2 + 1, pillY + pillH / 2 + 3);
+  ctx.restore();
+  setLS(ctx, 0);
+
+  /* ---- scadenza + uso singolo ---- */
+  var bottomY = 1054;
+  ctx.save();
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 5;
+  ctx.shadowColor = 'rgba(251,191,36,.6)';
+  ctx.shadowBlur = 14 * S;
+  ctx.beginPath();
+  ctx.arc(PAD + 27, bottomY, 26, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(PAD + 27, bottomY);
+  ctx.lineTo(PAD + 27, bottomY - 15);
+  ctx.moveTo(PAD + 27, bottomY);
+  ctx.lineTo(PAD + 39, bottomY + 7);
+  ctx.stroke();
+  ctx.restore();
+  ctx.textAlign = 'left';
+  ctx.font = '600 50px Outfit, sans-serif';
+  ctx.fillStyle = '#aab3d6';
+  var expiryPrefix = 'Scade il ';
+  ctx.fillText(expiryPrefix, PAD + 74, bottomY + 2);
+  var expiryPrefixW = ctx.measureText(expiryPrefix).width;
+  ctx.font = '800 50px Outfit, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(expiryLabel(item.expiryUnix), PAD + 74 + expiryPrefixW, bottomY + 2);
+
+  setLS(ctx, 6);
+  ctx.font = '800 42px Outfit, sans-serif';
+  var singleText = 'USO SINGOLO';
+  var singleW = ctx.measureText(singleText).width + 118;
+  var singleH = 84;
+  var singleX = W - PAD - singleW, singleY = bottomY - singleH / 2;
+  ctx.save();
+  ctx.shadowColor = 'rgba(52,211,153,.4)';
+  ctx.shadowBlur = 24 * S;
+  roundRectPath(ctx, singleX, singleY, singleW, singleH, singleH / 2);
+  ctx.fillStyle = 'rgba(52,211,153,.15)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(52,211,153,.6)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  ctx.fillStyle = '#34d399';
+  ctx.shadowColor = 'rgba(52,211,153,.9)';
+  ctx.shadowBlur = 16 * S;
+  ctx.beginPath();
+  ctx.arc(singleX + 42, bottomY, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = '#a7f3d0';
+  ctx.textAlign = 'center';
+  ctx.fillText(singleText, singleX + 64 + (singleW - 64) / 2 + 3, bottomY + 2);
+  setLS(ctx, 0);
+}
+function drawGiftCard(item, w, h){
+  w = w || 1920; h = h || 1200;
+  return ensureCardFonts().then(function(){
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    var scale = w / 1920;
+    cardScale = scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    paintGiftCard(ctx, item);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     return canvas;
   });
 }
