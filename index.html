@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Generatore Codici Viva</title>
+<title>Generatore Codici Astrav</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -37,9 +37,9 @@ body{
 .hero{text-align:center; padding:10px 4px 22px}
 .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--line);
   border-radius:999px; background:rgba(255,255,255,.06); color:#dbe4ff; font-size:13px; font-weight:700; letter-spacing:.04em}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
 h1{margin:16px 0 8px; font-size:clamp(34px,8vw,58px); line-height:1.02; font-weight:900; letter-spacing:-.02em}
-h1 .grad{background:linear-gradient(92deg,#c4b5fd,#22d3ee 55%,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent}
+h1 .grad{background:linear-gradient(92deg,#fde68a,#a78bfa 42%,#22d3ee 78%,#67e8f9); -webkit-background-clip:text; background-clip:text; color:transparent}
 .hero p{margin:0 auto; max-width:560px; color:var(--muted); font-size:17px; line-height:1.5}
 .hero-chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px}
 .hero-chips span{padding:8px 13px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font-size:13.5px; font-weight:600; color:#e2e8ff}
@@ -208,8 +208,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
 <main class="wrap">
   <header class="hero">
-    <span class="badge"><span class="dot"></span> AI VIVA · CODICI TOKEN</span>
-    <h1>Crea codici<br><span class="grad">da riscattare</span></h1>
+    <span class="badge"><span class="dot"></span> ASTRAV · CODICI TOKEN</span>
+    <h1>Crea codici<br><span class="grad">Astrav</span> da riscattare</h1>
     <p>Scegli quanti token dà ogni codice, quanto dura prima di scadere e quanti crearne. Ogni codice vale per <strong style="color:#fff">un solo riscatto per telefono</strong>.</p>
     <div class="hero-chips">
       <span>🪙 Token a scelta</span>
@@ -335,7 +335,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <div class="empty">
         <span class="big" aria-hidden="true">🎁</span>
         <strong>Nessuna carta ancora</strong>
-        Scegli token e scadenza qui sopra, poi tocca «Genera codici»: ogni codice arriva con la sua carta regalo AI Viva, con QR personale da scansionare in «Metti carta».
+        Scegli token e scadenza qui sopra, poi tocca «Genera codici»: ogni codice arriva con la sua carta regalo Astrav, con QR personale da scansionare in «Metti carta».
       </div>
     </div>
   </section>
@@ -352,7 +352,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
   <div class="note" role="note">
     <span class="ico" aria-hidden="true">ℹ️</span>
-    <div><b>QR personale:</b> ogni carta ha il suo QR con dentro tutto il codice (token, scadenza e codice unico). In AI Viva apri «Riscatta codice» → «Metti carta», carica l'immagine della carta e i token arrivano da soli, senza scrivere niente. Puoi anche scrivere il codice a mano come prima.<br><br><b>Come funziona l'uso singolo:</b> il controllo avviene sul telefono che riscatta il codice — lì il codice viene segnato come usato e non può essere riscattato una seconda volta sullo stesso telefono. Senza un server, però, non è un blocco globale: lo stesso codice potrebbe essere riscattato anche su un altro telefono. Dai ogni codice a una sola persona.</div>
+    <div><b>QR personale:</b> ogni carta ha il suo QR con dentro tutto il codice (token, scadenza e codice unico). In Astrav apri «Riscatta codice» → «Metti carta», carica l'immagine della carta e i token arrivano da soli, senza scrivere niente. Puoi anche scrivere il codice a mano come prima.<br><br><b>Come funziona l'uso singolo:</b> il controllo avviene sul telefono che riscatta il codice — lì il codice viene segnato come usato e non può essere riscattato una seconda volta sullo stesso telefono. Senza un server, però, non è un blocco globale: lo stesso codice potrebbe essere riscattato anche su un altro telefono. Dai ogni codice a una sola persona.</div>
   </div>
 </main>
 
@@ -517,7 +517,7 @@ function makeCode(token, expiryUnix){
     var checksum = hex.slice(0,8).toUpperCase();
     var expiryB36 = expiryUnix.toString(36).toUpperCase();
     return {
-      code: 'VIVA-' + token + '-' + expiryB36 + '-' + nonce + '-' + checksum,
+      code: 'ASTR-' + token + '-' + expiryB36 + '-' + nonce + '-' + checksum,
       token: token,
       expiryUnix: expiryUnix
     };
@@ -646,7 +646,7 @@ function renderBatch(){
   list.innerHTML = currentBatch.map(function(item, i){
     return '<article class="gift-wrap fresh" style="animation-delay:'+(reduced?0:Math.min(i*60,600))+'ms">'
       + '<canvas class="gift-canvas" width="'+pw+'" height="'+ph+'" data-preview="'+i+'" role="img" '
-      +   'aria-label="Carta regalo AI Viva da '+fmt.format(item.token)+' token, codice '+escapeHtml(item.code)+', con QR personale scansionabile, scade il '+expiryLabel(item.expiryUnix)+', uso singolo"></canvas>'
+      +   'aria-label="Carta regalo Astrav da '+fmt.format(item.token)+' token, codice '+escapeHtml(item.code)+', con QR personale scansionabile, scade il '+expiryLabel(item.expiryUnix)+', uso singolo"></canvas>'
       + '<div class="gift-actions">'+cardButtons(item)+'</div>'
       + '</article>';
   }).join('');
@@ -853,7 +853,7 @@ function drawPersonalQr(ctx, item){
   setLS(ctx, 0);
   ctx.font = '600 26px Outfit, sans-serif';
   ctx.fillStyle = '#8b84ad';
-  ctx.fillText('Metti carta in AI Viva', boxX + boxW / 2, divY + 126);
+  ctx.fillText('Metti carta in Astrav', boxX + boxW / 2, divY + 126);
 }
 function paintGiftCard(ctx, item){
   var W = 1920, H = 1200, PAD = 110, S = cardScale;
@@ -1037,58 +1037,56 @@ function paintGiftCard(ctx, item){
   ctx.stroke();
   ctx.restore();
 
-  /* ============ LOGO AI VIVA: sfera 3D con anello ============ */
+  /* ============ LOGO ASTRAV: stella a 4 punte in orbita ============ */
   var lx = PAD + 92, ly = 198, lr = 82;
-  function ringHalf(front){
-    ctx.save();
-    ctx.translate(lx, ly);
-    ctx.rotate(-.30);
-    var rg = ctx.createLinearGradient(-150, 0, 150, 0);
-    rg.addColorStop(0, '#fbbf24');
-    rg.addColorStop(.5, '#f472b6');
-    rg.addColorStop(1, '#a78bfa');
-    ctx.strokeStyle = rg;
-    ctx.lineWidth = 10;
-    ctx.lineCap = 'round';
-    ctx.shadowColor = 'rgba(244,114,182,.75)';
-    ctx.shadowBlur = 22 * S;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 132, 40, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-  }
   /* alone dietro il logo */
   ctx.save();
-  var halo = ctx.createRadialGradient(lx, ly, 10, lx, ly, 190);
-  halo.addColorStop(0, 'rgba(251,146,60,.35)');
-  halo.addColorStop(1, 'rgba(251,146,60,0)');
+  var halo = ctx.createRadialGradient(lx, ly, 10, lx, ly, 200);
+  halo.addColorStop(0, 'rgba(139,92,246,.42)');
+  halo.addColorStop(.55, 'rgba(34,211,238,.16)');
+  halo.addColorStop(1, 'rgba(139,92,246,0)');
   ctx.fillStyle = halo;
-  ctx.fillRect(lx - 190, ly - 190, 380, 380);
+  ctx.fillRect(lx - 200, ly - 200, 400, 400);
   ctx.restore();
-  ringHalf(false);
-  var sphere = ctx.createRadialGradient(lx - 34, ly - 40, 8, lx, ly, lr + 14);
-  sphere.addColorStop(0, '#fff7ed');
-  sphere.addColorStop(.22, '#fdba74');
-  sphere.addColorStop(.48, '#fb923c');
-  sphere.addColorStop(.74, '#ec4899');
-  sphere.addColorStop(1, '#7c3aed');
+  /* anello orbitale dietro la sfera */
   ctx.save();
-  ctx.shadowColor = 'rgba(249,115,22,.65)';
+  ctx.translate(lx, ly);
+  ctx.rotate(-.32);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 132, 46, 0, Math.PI * .95, Math.PI * 2.02);
+  ctx.strokeStyle = 'rgba(103,232,249,.55)';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(34,211,238,.8)';
+  ctx.shadowBlur = 16 * S;
+  ctx.stroke();
+  ctx.restore();
+  /* sfera galassia viola/ciano */
+  var sphere = ctx.createRadialGradient(lx - 34, ly - 40, 8, lx, ly, lr + 14);
+  sphere.addColorStop(0, '#ffffff');
+  sphere.addColorStop(.22, '#ddd6fe');
+  sphere.addColorStop(.48, '#8b5cf6');
+  sphere.addColorStop(.76, '#4f46e5');
+  sphere.addColorStop(1, '#0891b2');
+  ctx.save();
+  ctx.shadowColor = 'rgba(124,58,237,.70)';
   ctx.shadowBlur = 52 * S;
   ctx.beginPath();
   ctx.arc(lx, ly, lr, 0, Math.PI * 2);
   ctx.fillStyle = sphere;
   ctx.fill();
   ctx.restore();
+  /* luce sul bordo inferiore */
   ctx.save();
   ctx.beginPath();
   ctx.arc(lx, ly, lr - 3, Math.PI * .15, Math.PI * .85);
-  ctx.strokeStyle = 'rgba(251,207,232,.75)';
+  ctx.strokeStyle = 'rgba(165,243,252,.80)';
   ctx.lineWidth = 5;
-  ctx.shadowColor = 'rgba(244,114,182,.9)';
+  ctx.shadowColor = 'rgba(34,211,238,.9)';
   ctx.shadowBlur = 16 * S;
   ctx.stroke();
   ctx.restore();
+  /* riflesso vetro */
   ctx.save();
   ctx.translate(lx - 30, ly - 43);
   ctx.rotate(-.55);
@@ -1100,23 +1098,61 @@ function paintGiftCard(ctx, item){
   ctx.ellipse(0, 0, 38, 18, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
+  /* stella Astrav a 4 punte, oro/bianco */
   ctx.save();
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '900 94px Outfit, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.shadowColor = 'rgba(255,255,255,.9)';
-  ctx.shadowBlur = 26 * S;
-  ctx.fillText('✦', lx, ly + 6);
+  ctx.translate(lx, ly);
+  var starGrad = ctx.createLinearGradient(0, -62, 0, 62);
+  starGrad.addColorStop(0, '#ffffff');
+  starGrad.addColorStop(.55, '#fde68a');
+  starGrad.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = starGrad;
+  ctx.shadowColor = 'rgba(251,191,36,.95)';
+  ctx.shadowBlur = 30 * S;
+  ctx.beginPath();
+  ctx.moveTo(0, -62);
+  ctx.quadraticCurveTo(0, 0, 46, 0);
+  ctx.quadraticCurveTo(0, 0, 0, 62);
+  ctx.quadraticCurveTo(0, 0, -46, 0);
+  ctx.quadraticCurveTo(0, 0, 0, -62);
+  ctx.fill();
   ctx.restore();
-  ringHalf(true);
+  /* anello orbitale davanti + pianetino dorato */
+  ctx.save();
+  ctx.translate(lx, ly);
+  ctx.rotate(-.32);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 132, 46, 0, Math.PI * .02, Math.PI * .92);
+  var orbitGrad = ctx.createLinearGradient(-132, 0, 132, 0);
+  orbitGrad.addColorStop(0, 'rgba(167,139,250,.25)');
+  orbitGrad.addColorStop(.55, 'rgba(103,232,249,.95)');
+  orbitGrad.addColorStop(1, 'rgba(251,191,36,.95)');
+  ctx.strokeStyle = orbitGrad;
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(34,211,238,.85)';
+  ctx.shadowBlur = 16 * S;
+  ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  var planet = ctx.createRadialGradient(lx + 100, ly + 52, 2, lx + 106, ly + 58, 16);
+  planet.addColorStop(0, '#fffbeb');
+  planet.addColorStop(.6, '#fbbf24');
+  planet.addColorStop(1, '#d97706');
+  ctx.fillStyle = planet;
+  ctx.shadowColor = 'rgba(251,191,36,.9)';
+  ctx.shadowBlur = 18 * S;
+  ctx.beginPath();
+  ctx.arc(lx + 106, ly + 58, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
   sparkle(ctx, lx + 126, ly - 88, 16, '#fde68a', .95);
-  sparkle(ctx, lx - 116, ly + 80, 11, '#fbcfe8', .8);
+  sparkle(ctx, lx - 116, ly + 80, 11, '#a5f3fc', .85);
 
   /* nome + sottotitolo */
   ctx.textAlign = 'left';
   setLS(ctx, 1);
   ctx.font = '900 108px Outfit, sans-serif';
-  var nameGrad = ctx.createLinearGradient(PAD + 228, 0, PAD + 228 + ctx.measureText('AI Viva').width, 0);
+  var nameGrad = ctx.createLinearGradient(PAD + 228, 0, PAD + 228 + ctx.measureText('Astrav').width, 0);
   nameGrad.addColorStop(0, '#ffffff');
   nameGrad.addColorStop(1, '#e9d5ff');
   ctx.save();
@@ -1124,7 +1160,7 @@ function paintGiftCard(ctx, item){
   ctx.shadowColor = 'rgba(0,0,0,.5)';
   ctx.shadowBlur = 18 * S;
   ctx.shadowOffsetY = 4 * S;
-  ctx.fillText('AI Viva', PAD + 230, 172);
+  ctx.fillText('Astrav', PAD + 230, 172);
   ctx.restore();
   setLS(ctx, 17);
   ctx.font = '700 37px Outfit, sans-serif';
@@ -1274,7 +1310,7 @@ function paintGiftCard(ctx, item){
 
   ctx.font = '600 44px Outfit, sans-serif';
   ctx.fillStyle = '#b8c0e8';
-  ctx.fillText('Scansiona il QR in AI Viva · Metti carta', amountX + 4, 758);
+  ctx.fillText('Scansiona il QR in Astrav · Metti carta', amountX + 4, 758);
 
   /* ============ CODICE SCRITTO in vetro ============ */
   var pillX = PAD, pillY = 806, pillW = 1380 - PAD, pillH = 158;
@@ -1419,7 +1455,7 @@ function drawGiftCard(item, w, h){
 
 function cardFileName(item){
   var parts = item.code.split('-');
-  return 'ai-viva-carta-' + item.token + '-token-' + parts[parts.length-1] + '.png';
+  return 'astrav-carta-' + item.token + '-token-' + parts[parts.length-1] + '.png';
 }
 function cardBlob(item){
   return drawGiftCard(item).then(function(canvas){
@@ -1449,9 +1485,9 @@ document.addEventListener('click', function(e){
       var file = new File([blob], cardFileName(item), {type:'image/png'});
       var shareData = {
         files:[file],
-        title:'Carta regalo AI Viva',
-        text:'🎁 Carta regalo AI Viva da ' + fmt.format(item.token) + ' token\nCodice: ' + item.code +
-             '\nScansiona il QR della carta in AI Viva, sezione Metti carta' +
+        title:'Carta regalo Astrav',
+        text:'🎁 Carta regalo Astrav da ' + fmt.format(item.token) + ' token\nCodice: ' + item.code +
+             '\nScansiona il QR della carta in Astrav, sezione Metti carta' +
              '\nScade il ' + expiryLabel(item.expiryUnix) + ' · uso singolo'
       };
       if(navigator.canShare && !navigator.canShare(shareData)) throw new Error('share non supportata');
@@ -1502,18 +1538,18 @@ $('downloadBtn').addEventListener('click', function(){
   var lines = currentBatch.map(function(i){
     return i.code + '  |  ' + i.token + ' token  |  scade il ' + expiryLabel(i.expiryUnix) + '  |  uso singolo';
   });
-  var header = 'Codici token AI Viva\nGenerati il ' +
+  var header = 'Codici token Astrav\nGenerati il ' +
     new Date().toLocaleString('it-IT') + '\nOgni codice vale per un solo riscatto.\n\n';
   var blob = new Blob([header + lines.join('\n') + '\n'], {type:'text/plain;charset=utf-8'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
-  a.download = 'codici-viva.txt';
+  a.download = 'codici-astrav.txt';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  toast('⬇️ File codici-viva.txt scaricato');
+  toast('⬇️ File codici-astrav.txt scaricato');
 });
 
 $('generateBtn').addEventListener('click', function(){
